@@ -92,10 +92,10 @@ let
   # Derivation attributes
   #
   spdk = rec {
-    rev = "bc57f3ea7933b0965c09e9d751c21a3968c6cc11";
-    sha256 = "sha256-BCQtK0dSVqHFUhX/lKCi9+nne6BtHuj25YsKQxuBUbo=";
+    rev = "f43a35bb784df73eebee4c57055fb4a7cc37e258";
+    sha256 = "sha256-dSylVUlgVRIF3cJEddeh7QeAS8dk0hVK8a+PejPS/T0=";
     pname = "libspdk${nameSuffix}";
-    version = "25.05-${lib.substring 0 7 rev}";
+    version = "26.05-${lib.substring 0 7 rev}";
     name = "${pname}-${version}";
   };
 
@@ -131,6 +131,9 @@ let
       udev
       utillinux
       pkgs.python3Packages.pyelftools
+      # SPDK 26.05 generates RPC code at build time (scripts/genrpc.py).
+      pkgs.python3Packages.jinja2
+      pkgs.python3Packages.tabulate
     ] ++ extraBuildInputs;
 
     buildInputs = [
